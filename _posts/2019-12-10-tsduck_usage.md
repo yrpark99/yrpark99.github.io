@@ -136,11 +136,69 @@ TSDuck은 많은 툴들을 포함하고 있다. 아래 외에도 더 있으니 �
   ```sh
   $ tsp -I file <입력 TS 파일> -P pmt --pmt-pid {pid} --increment-version -O file {출력 TS 파일}
   ```
+- PMT에 scrambling_descriptor 추가하기 예  
+  아래와 같이 입력 TS 파일에서 PMT 정보를 XML 파일로 추출한다.
+  ```sh
+  $ tsp -I file {입력 TS 파일} -P tables --pid 0x80D --tid 0x02 --xml {PMT_xml_file} -O drop
+  ```
+  생성된 PMT XML 파일에서 아래 예와 같이 scrambling_descriptor를 추가한다.
+  ```xml
+  <Scrambling_descriptor scrambling_mode="0x70"/>
+  ```
+  아래와 같이 실행하면 입력 TS 파일에 새로운 PMT가 적용되어 출력 TS 파일이 생성된다.
+  ```sh
+  $ tsp -I file {입력 TS 파일} -P inject --pid 0x80D --replace {PMT_xml_file} -O file {출력 TS 파일}
+  ```
 - SDT 생성 예 (Service ID 추가)
   ```sh
   $ tsp -I file {입력 TS 파일} -P sdt --create --ts-id {TSID 값} --original-network-id {ONID 값} --service-id {service_id} --provider {provider name} --name {service name} -O file {출력 TS 파일}
   ```
-- 특정 서비스만 제거 예
+- SDT에서 특정 디스크립터 제거하기 예  
+  아래 예와 같이 rm8c.xml 파일을 작성한다. (아래 예는 0x8C 디스크립트 삭제)
+  ```xml
+  <?xml version="1.0" encoding="UTF-8"?>
+  <tsduck>
+    <SDT>
+      <service>
+        <generic_descriptor tag="0x8C" x-node="delete"/>
+      </service>
+    </SDT>
+  </tsduck>
+  ```
+  아래 예와 같이 실행할 수 있다.
+  ```sh
+  $ tsp -I file MC_TS_nagra_Kaon.ts \
+      -P sdt --increment-version --patch-xml rm8c.xml \
+      -P sdt --other 0x0004 --increment-version --patch-xml rm8c.xml \
+      -P sdt --other 0x000A --increment-version --patch-xml rm8c.xml \
+      -P sdt --other 0x000C --increment-version --patch-xml rm8c.xml \
+      -O file MC_TS_nagra_Kaon_new.ts
+  ```
+- BAT에 특정 디스크립터 추가하기 예  
+  아래와 같이 실행하면 입력 TS 파일에서 BAT 정보를 추출하여 XML 파일을 생성한다.
+  ```sh
+  $ tsp -I file {입력 TS 파일} -P tables --pid 0x11 --xml {BAT_xml_file} -O drop
+  ```
+  생성된 BAT xml 파일에 아래 예와 같이 원하는 디스크립터를 추가한다.
+  ```sh
+  <BAT version="5" current="true" bouquet_id="0x0011">
+    <metadata PID="17"/>
+    ...
+    <service_list_descriptor>
+      <service service_id="0x0001" service_type="0x01"/>
+      <service service_id="0x0002" service_type="0x02"/>
+    </service_list_descriptor>
+    <generic_descriptor tag="0x43">
+      0B 11 95 40 00 01 92 00 03 00 00 00
+    </generic_descriptor>
+    ...
+  </BAT>
+  ```
+  아래와 같이 실행하면 입력 TS 파일에 새로운 BAT가 적용되어 출력 TS 파일이 생성된다.
+  ```sh
+  $ tsp -I file {입력 TS 파일} -P inject --pid 0x11 --replace {BAT_xml_file} -O file {출력 TS 파일}
+  ```
+- 특정 서비스만 제거하기 예
   ```sh
   $ tsp -I file {입력 TS 파일} -P svremove {제거할 service_id} -O file {출력 TS 파일}
   ```
@@ -189,4 +247,6 @@ TS 파일을 파싱하거나 조작하거나 멀티캐스트 송수신에 아주
 * PMT에 scrambling_descriptor를 추가하기
 * NIT의 original_network_id 값 변경하기
 
-물론 나도 TSDuck을 사용하지 않고, 내가 직접 툴을 만들어서 사용하는 경우도 있는데, 추가로 필요할 때 이런 툴을 사용하면 한층 더 편리하였다. 혹시 TS를 조작할 일이 있는 경우에는 TSDuck을 사용해 보기를 적극 권장한다. 👍
+> 나중에 이런 경우에도 해당 플러그인의 소스를 수정할 필요없이 xml 방법을 이용하면 쉽게 할 수 있다는 것을 알았고, 위에서 예로 추가해 놓았다.
+
+물론 나도 TSDuck을 사용하지 않고, 간혹 내가 직접 툴을 만들어서 사용하는 경우도 있긴 하지만, 추가로 필요할 때 이런 툴을 사용하면 한층 더 편리하였다. 혹시 TS를 조작할 일이 있는 경우에는 TSDuck을 사용해 보기를 적극 권장한다. 👍
