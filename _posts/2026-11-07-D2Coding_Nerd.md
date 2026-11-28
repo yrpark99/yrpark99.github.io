@@ -42,7 +42,7 @@ $ cp D2Coding/D2Coding-Ver1.4.0-20261003.ttf D2Coding-Regular.ttf
    $ git clone https://github.com/ryanoasis/nerd-fonts.git --depth 1
    $ cd nerd-fonts/
    ```
-1. 위에서 얻은 D2Coding-Regular.ttf 파일을 nerd-fonts 디렉토리로 복사한다.   
+1. 위에서 얻은 D2Coding-Regular.ttf 파일을 nerd-fonts 디렉토리로 복사한다.
 1. 이제 아래와 같이 실행시키면 Nerd 폰트를 얻을 수 있다.
    ```sh
    $ fontforge -script font-patcher {폰트파일} [옵션]
@@ -158,14 +158,18 @@ $ fontforge -script "$PWD/font-patcher" "$PWD/D2Coding-Regular.ttf" --mono --com
 이렇게 얻은 폰트는 Windows 글꼴 설치 및 여러 일반적인 프로그램에서도 한글과 아이콘이 모두 정상적으로 보였고, MobaXterm에서도 한글과 아이콘이 (단, 아이콘은 1글자 폭으로 표시되므로 작게 표시됨) 정상적으로 보였다. 🙂
 
 ## 블로그에도 적용
-이 블로그에도 D2KodingNerdFont 폰트를 적용하기 위하여 assets/css/main.scss 파일에서 아래와 같이 수정하였다.
-```css
-@font-face {
-  font-family: 'D2Koding Nerd Font'; src:url(D2KodingNerdFont-Regular.ttf);
-}
-```
-또, assets/css/ 경로에 D2KodingNerdFont-Regular.ttf 파일을 복사하였다.  
-<br>
+이 블로그에도 D2KodingNerdFont 폰트를 적용하기 위하여 아래와 같이 수정하였다.
+- assets/css/ 경로에 D2KodingNerdFont-Regular.ttf 파일을 복사하였다.
+- assets/css/main.scss 파일에서 아래와 같이 수정하였다.
+  ```css
+  @font-face {
+    font-family: 'D2Koding Nerd Font'; src:url(D2KodingNerdFont-Regular.ttf);
+  }
+  ```
+- _sass/minimal-mistakes/_variables.scss 파일에서 아래와 같이 수정하였다.
+  ```css
+  $monospace: 'D2Koding Nerd Font', 'D2CodingLigature Nerd Font', D2Coding, "D2 coding", Monaco, Consolas, "Lucida Console", monospace !default;
+  ```
 
 결과로 아래 예와 같이 Nerd 아이콘들이 정상적으로 표시된다. (참고로  [Nerd Font](https://www.nerdfonts.com/) 페이지에 있는 기존 D2Coding 1.3.2 버전에서는 제대로 표시되지 않던 YAML 아이콘도 정상적으로 표시된다)
 ```sh
