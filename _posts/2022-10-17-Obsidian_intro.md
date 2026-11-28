@@ -200,20 +200,23 @@ p {
     padding: 4px 0 0 4px;
 }
 
-/* Ordered list, Unordered list top/bottom margin */
+/* Top/bottom margin (Ordered list, Unordered list) */
 ol, ul {
     margin-top: 0em !important;
     margin-bottom: 0em !important;
 }
 
-/* Ordered list left margin */
-ol ol {
-    margin-left: -0.8em !important;
+/* Left margin (Ordered -> Ordered) */
+ol > li > ol {
+    margin-left: -1em !important;
 }
-
-/* Unordered list left margin */
-ul ul {
-    margin-left: -0.8em !important;
+/* Left margin (Unordered -> Unordered) */
+ul > li > ul {
+    margin-left: -1em !important;
+}
+/* Left margin (Ordered -> Unordered, Unordered -> Ordered) */
+ol > li > ul, ul > li > ol {
+    margin-left: -0.5em !important;
 }
 
 /* Ordered list color */

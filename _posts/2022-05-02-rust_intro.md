@@ -71,6 +71,9 @@ Rust는 신생 언어답게 아래와 같은 modern language 기능들을 지원
 * [fd](https://github.com/sharkdp/fd)  
   `find`와 유사한 파일 검색 툴로, `.gitignore` 파일에 명시된 패턴은 찾지 않는다(찾게 하려면 `-I` 옵션을 추가하면 됨). 또 hidden 파일도 찾지 않는데, 찾게 하려면 `-H` 옵션을 추가하면 된다. 나는 이 fd 툴이 find 툴 보다 속도가 확연이 빠르고 기능도 많아서 대부분의 파일 검색시 주로 이 툴을 사용하고 있다.
 
+* [Fresh](https://github.com/sinelaw/fresh)  
+  현대적인 TUI 편집기이다. 마우스 지원은 물론이고, command palette, fuzzy 파일 열기, preview, Git, LSP, 플러그인, multi-cursor, 내장 터미널, 원격(SSH) 편집, Nerd font 등을 지원한다. 속도가 상당히 빠르고 기능도 많고 설정이 간편하여, 터미널 환경에서는 Neovim과 함께 종종 사용하고 있다.
+
 * [GitUI](https://github.com/gitui-org/gitui)  
   터미널용 Git 클라이언트 툴이다. 비슷한 툴로는 [lazygit](https://github.com/jesseduffield/lazygit) 등이 있다. 나의 경우 CLI 환경에서는 lazygit과 함께 가끔 사용하고 있다.  
   참고로 코드 diff 시에 **tab**은 **space 2**로 표시되고 있는데, 이것을 **space 4**로 변경하려면 (현재 기준에서는 사용자가 설정할 수 있는 기능이 없으므로) 소스 코드를 받아서 src/string_utils.rs 파일의 tabs_to_spaces() 함수를 아래와 같이 수정한 후, 재빌드하면 된다.
@@ -101,7 +104,7 @@ Rust는 신생 언어답게 아래와 같은 modern language 기능들을 지원
 
 * [Lapce](https://github.com/lapce/lapce)  
   Rust로 작성된 멀티 플랫폼을 지원하는 범용 코드 에디터이다. 자체적으로 LSP(Lanaugage Server Protocol), 원격 개발 지원, 터미널 등의 기능을 내장하고 있고, 플러그인도 지원하고 있다. (WASI 포맷 사용)  
-  아직은 VS Code에 비해 기능도 적고, 플러그인도 턱없이 부족하긴 하지만, 실행 속도가 빠르고 오픈 소스로써 추후 VS Code에 대항할 만한 코드 에디터 중의 하나가 될 수도 있겠다.
+  아직은 VS Code에 비해 기능도 적고, 플러그인도 턱없이 부족하긴 하지만, 실행 속도가 빠르고 오픈 소스로써 추후 VS Code에 대항할 만한 코드 에디터 중의 하나가 될 수도 있을 것 같다.
 
 * [Redox](https://gitlab.redox-os.org/redox-os/redox)  
   Rust로 작성된 운영 체제 중의 하나이다.
