@@ -231,15 +231,21 @@ TSDuck은 많은 툴들을 포함하고 있다. 아래 외에도 더 있으니 �
   ```sh
   $ ffplay udp://239.0.0.11:9999
   ```
+  또는 아래와 같이 VLC media player로 play 시킬 수도 있다. (아래 예에서는 **192.168.0.2** <font color=blue>local</font> 인터페이스를 listen)
+  ```sh
+  $ tsp -I ip -l 192.168.0.2 239.0.0.11:9999 -O play
+  ```  
+  <br>
+
   참고로 RTP로 전송하려면 아래 예와 같이 `--rtp` 아규먼트를 추가하면 된다.
   ```sh
   $ tsp -I file {TS 파일} --infinite -P regulate -O ip 239.0.0.11:9999 --rtp --ttl 10
   ```
-  이것을 VLC media player에서 재생하려면 메뉴에서 `미디어` -> `네트워크 스트림 열기` -> `네트워크` 탭에서 네트워크 주소에 `"rtp://239.0.0.11:9999"`와 같이 입력한 후에 재생 버튼을 누르면 된다.
-- UDP multicast 수신하여 VLC media player로 play 하기 예 (아래 예에서는 **192.168.0.2** <font color=blue>local</font> 인터페이스를 listen, multicast IP 주소는 **239.0.0.11**, 포트 번호는 **9999** 사용)
-  ```sh
-  $ tsp -I ip -l 192.168.0.2 239.0.0.11:9999 -O play
-  ```
+  이것을 VLC media player에서 재생하려면 메뉴에서 `미디어` -> `네트워크 스트림 열기` -> `네트워크` 탭에서 네트워크 주소에 `"rtp://239.0.0.11:9999"`와 같이 입력한 후에 재생 버튼을 누르면 된다.  
+  <br>
+
+  > 🚨 공유기에 연결된 장치들끼리 multicast를 송수신하려면 공유기에서 IPTV/IGMP proxy 관련 옵션을 켜야 한다. 예를 들어 ipTIME 공유기의 경우에는 "IPTV 설정" → IPTV 사설 IP 할당 (IGMP Proxy)" 항목을 켜면 된다.
+
 
 ## 맺음말
 TS 파일을 파싱하거나 조작하거나 멀티캐스트 송수신에 아주 막강한 TSDuck을 간단히 소개하였다.  
