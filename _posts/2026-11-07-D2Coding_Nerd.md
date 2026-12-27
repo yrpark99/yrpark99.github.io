@@ -173,6 +173,9 @@ $ fontforge -script "$PWD/font-patcher" "$PWD/D2Coding-Regular.ttf" --mono --com
 
 결과로 아래 예와 같이 Nerd 아이콘들이 정상적으로 표시된다. (참고로  [Nerd Font](https://www.nerdfonts.com/) 페이지에 있는 기존 D2Coding 1.3.2 버전에서는 제대로 표시되지 않던 YAML 아이콘도 정상적으로 표시된다)
 ```sh
+$ printf '\uf115 \Uf02a2 \Uf02a4 \ue61e \Uf05c0 \ue8eb \ue606 \ue68b\n'
+ 󰊢 󰊤  󰗀   
+
 $ eza -f --icons
 󰊢 .gitignore     banner.js    Dockerfile   go.mod       libgcc.a   main.c    󱁻 setup.ini   staticman.yml   test.py
 󰗀 Manifest.xml   Cargo.toml   env.json     index.html   LICENSE    Makefile   start.sh    stylua.toml     Usage.md

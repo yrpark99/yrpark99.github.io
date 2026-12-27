@@ -179,6 +179,9 @@ blockquote p code {
 div.callout {
     padding: 0.4em 0.5em;
 }
+div.callout-content {
+    padding-left: 0em;
+}
 
 /* Tables */
 .markdown-rendered thead tr {
