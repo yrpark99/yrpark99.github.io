@@ -56,7 +56,8 @@ wget -q https://github.com/yrpark99/MyPgpDecrypt/releases/latest/download/MyPgpD
 또, `%APPDATA%\MyPgpDecrypt\window.ini` 파일은 실행 프로그램의 메인 창의 위치 등을 저장한다. 만약에 이 파일을 지우면 디폴트 위치로 시작된다.  
 <br>
 
-추가로 탐색기 우클릭 메뉴를 등록하면 레지스트리 `HKCU\Software\Classes\SystemFileAssociations\.pgp\shell\MyPgpDecrypt` 항목으로 설정되어, 이후에는 탐색기 중에서 PGP 파일들을 선택한 후에 마우스 우클릭하면 <span style="color:blue">**"내 PGP key로 복호화"**</span> 항목이 보이고, 이것을 선택하면 바로 PGP decrypt 된다. (주로 내가 사용하는 방식)  
+추가로 탐색기 우클릭 메뉴를 등록하면 레지스트리 `HKCU\Software\Classes\SystemFileAssociations\.pgp\shell\MyPgpDecrypt` 항목으로 설정되어, 이후에는 탐색기 등에서 PGP 파일들을 선택한 후에 마우스 우클릭하면 <span style="color:blue">**"내 PGP key로 복호화"**</span> 항목이 보이고, 이것을 선택하면 선택된 파일들이 바로 PGP decrypt가 된다. (주로 내가 사용하는 방식)  
 <br>
 
-몇 번 사용으로 해보니, 내가 원했던대로 편리하고 빠르게 PGP 파일들을 decrypt 할 수 있었다. 🙂
+## 맺음말
+실제로 몇 번 사용해 보니, 내가 원했던 대로 편리하고 빠르게 PGP 파일들을 decrypt 할 수 있어서 나름 유용하여, 블로그에도 정리해 보았다. 🙂
